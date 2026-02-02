@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pitpn-dark: #0a0e17;
+  --color-pitpn-surface: #111827;
+  --color-pitpn-card: #1a2234;
+  --color-pitpn-border: #2d3748;
+  --color-pitpn-muted: #6b7280;
+  --color-pitpn-accent: #3b82f6;
+  --color-pitpn-emerald: #10b981;
+  --color-pitpn-amber: #f59e0b;
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-glow: 0 0 40px -10px rgba(59, 130, 246, 0.4);
+}
+
+:root {
+  --bg-dark: #0a0e17;
+  --bg-surface: #111827;
+  --bg-card: #1a2234;
+  --border: #2d3748;
+  --accent: #3b82f6;
+  --glass-bg: rgba(26, 34, 52, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--color-pitpn-dark);
+  color: rgb(243 244 246);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(16, 185, 129, 0.08), transparent);
+}
+
+/* Leaflet custom marker: hide default icon background */
+.leaflet-div-icon.custom-marker {
+  background: none !important;
+  border: none !important;
+}
+
+/* Auth button animation */
+.btn-auth {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-auth:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 24px -4px rgba(59, 130, 246, 0.4);
+}
+.btn-auth:active {
+  transform: scale(0.98);
+}
+.btn-auth:disabled {
+  transform: none;
+  opacity: 0.7;
+}
+
+/* Page transition: fade + slide on mount */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-transition-in {
+  animation: pageFadeIn 0.25s ease-out;
+}
+
+/* Hover polish: interactive rows and links */
+.hover-row:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.hover-card {
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-card:hover {
+  box-shadow: 0 0 24px -8px rgba(59, 130, 246, 0.2);
+}
+.link-hover {
+  transition: color 0.15s ease;
+}
+.link-hover:hover {
+  color: rgb(255 255 255);
+}
+
+/* Skeleton pulse */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+.animate-pulse {
+  animation: skeleton-pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
